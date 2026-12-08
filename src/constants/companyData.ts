@@ -526,20 +526,21 @@ export const RAW_CENTRALIZED_PRODUCTS: CentralizedProductInput[] = [
     },
     visualType: 'bamboo-split',
     images: {
-      main: '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp',
+      main: '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png',
       mainAlt:
-        'TB Star Company Limited Bamboo Splits Specification Showcase — 100% Natural Myanmar Bamboo, Grade: A +++, Thickness: 3 mm, Length: 20 to 48 inches, With Nodes / Without Nodes, Origin: Myanmar',
-      secondary: '/assets/aistudio/bamboo-splits-comparison-and-packaging.webp',
+        'Wire-bound bundle of natural Myanmar bamboo splits resting on the ground in a sunlit bamboo grove, showing the curved cut ends — Grade A +++, 3 mm thickness, 20 to 48 inches',
+      secondary: '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png',
       secondaryAlt:
-        'TB Star Company Limited Bamboo Splits Comparison and Packaging — With Nodes (50 pcs Per Bundle) and Without Nodes (100 pcs Per Bundle)',
-      featured: '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp',
+        'TB Star Company Limited Bamboo Splits comparison showing three curved samples With Nodes — 50 pcs per bundle and three curved samples Without Nodes — 100 pcs per bundle, Thickness 3 mm, Length 20–48 inches, tbstarcompany.com',
+      featured: '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png',
       featuredAlt:
-        'TB Star Company Limited 100% Natural Bamboo Split — Domestic & Export Supply, Myanmar Origin, Thickness: 3 mm, Length: 20 to 48 inches, With Nodes (50 pcs Per Bundle) and Without Nodes (100 pcs Per Bundle)',
+        'TB Star Company Limited Bamboo Splits comparison showing three curved samples With Nodes — 50 pcs per bundle and three curved samples Without Nodes — 100 pcs per bundle, Thickness 3 mm, Length 20–48 inches, tbstarcompany.com',
       natural: '/assets/aistudio/tbstar-bamboo-splits-grade-a.webp',
       naturalAlt:
         'TB Star Company Limited 100% Natural Bamboo Splits — Domestic & Export Supply, Myanmar Origin, Grade A+++, Thickness: 3 mm, Length: 20 to 48 inches, With Nodes (50 pcs Per Bundle) and Without Nodes (100 pcs Per Bundle)',
-      wholesale: '/images/products/bamboo-split-wholesale.webp',
-      wholesaleAlt: 'Bamboo splits bundled for commercial supply',
+      wholesale: '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png',
+      wholesaleAlt:
+        'Stacked natural Myanmar bamboo split bundles wrapped in yellow mesh sleeves and secured with blue ties ready for domestic and export dispatch',
       texture: '/images/products/bamboo-split-texture.webp',
       textureAlt: 'Close-up texture of 3 mm natural Myanmar bamboo splits',
     },
@@ -575,10 +576,10 @@ export const RAW_CENTRALIZED_PRODUCTS: CentralizedProductInput[] = [
           '100% natural Myanmar bamboo splits (Grade: A +++) in 3 mm thickness and 20 to 48 inch lengths, available with nodes (50 pcs Per Bundle) or without nodes (100 pcs Per Bundle).',
         descriptionMm:
           '၁၀၀% သဘာဝ မြန်မာ့ဝါးခြမ်းပြားများ (အဆင့် A +++) ကို အထူ 3 mm၊ အရှည် ၂၀ မှ ၄၈ လက်မဖြင့် အဆစ်ပါ (တစ်စည်း 50 pcs) သို့မဟုတ် အဆစ်မပါ (တစ်စည်း 100 pcs) ရရှိနိုင်ပါသည်။',
-        imagePath: '/assets/aistudio/bamboo-splits-comparison-and-packaging.webp',
+        imagePath: '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png',
         imageAlt:
-          'TB Star Company Limited Bamboo Splits Comparison and Packaging — With Nodes (50 pcs Per Bundle) and Without Nodes (100 pcs Per Bundle)',
-        frameLabel: 'Bamboo Splits · With Nodes (50 pcs Per Bundle) & Without Nodes (100 pcs Per Bundle)',
+          'TB Star Company Limited Bamboo Splits comparison showing three curved samples With Nodes — 50 pcs per bundle and three curved samples Without Nodes — 100 pcs per bundle, Thickness 3 mm, Length 20–48 inches, tbstarcompany.com',
+        frameLabel: 'Bamboo Splits · With Nodes — 50 pcs per bundle · Without Nodes — 100 pcs per bundle',
         frameLabelMm: 'ဝါးခြမ်းပြား · အဆစ်ပါ (တစ်စည်း 50 pcs) နှင့် အဆစ်မပါ (တစ်စည်း 100 pcs)',
       },
       {
@@ -590,8 +591,9 @@ export const RAW_CENTRALIZED_PRODUCTS: CentralizedProductInput[] = [
           'Prepared from 100% natural Myanmar bamboo (Grade: A +++) for domestic distribution and international export.',
         descriptionMm:
           'မြန်မာနိုင်ငံထွက် ၁၀၀% သဘာဝ မြန်မာ့ဝါးစစ်စစ် (အဆင့် A +++) ဖြင့် ပြည်တွင်းဖြန့်ဖြူးရေးနှင့် နိုင်ငံတကာ ပြည်ပပို့ကုန်အတွက် ထုတ်လုပ်ထားပါသည်။',
-        imagePath: '/images/products/bamboo-split-wholesale.webp',
-        imageAlt: 'Bamboo splits bundled for commercial supply',
+        imagePath: '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png',
+        imageAlt:
+          'Stacked natural Myanmar bamboo split bundles wrapped in yellow mesh sleeves and secured with blue ties ready for domestic and export dispatch',
         frameLabel: 'Bamboo Split · Domestic & Export Supply',
         frameLabelMm: 'ဝါးခြမ်းပြား · ပြည်တွင်းဖြန့်ဖြူးရေးနှင့် ပြည်ပပို့ကုန်',
       },
@@ -666,9 +668,9 @@ export const RAW_CENTRALIZED_PRODUCTS: CentralizedProductInput[] = [
       title: 'Bamboo Split (Grade A +++ · 3 mm · 20–48 inches) – 100% Natural Myanmar Bamboo | TB Star',
       description:
         '100% natural Myanmar Bamboo Split (Grade: A +++) in 3 mm thickness and 20 to 48 inch lengths, available with nodes (50 pcs Per Bundle) or without nodes (100 pcs Per Bundle).',
-      ogImage: `${COMPANY_INFO.canonicalBase}/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp`,
+      ogImage: `${COMPANY_INFO.canonicalBase}/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png`,
       ogImageAlt:
-        'TB Star Company Limited Bamboo Splits Specification Showcase — 100% Natural Myanmar Bamboo, Grade: A +++, Thickness: 3 mm, Length: 20 to 48 inches, With Nodes / Without Nodes, Origin: Myanmar',
+        'Wire-bound bundle of natural Myanmar bamboo splits resting on the ground in a sunlit bamboo grove, showing the curved cut ends — Grade A +++, 3 mm thickness, 20 to 48 inches',
       canonicalAnchor: `${COMPANY_INFO.canonicalBase}/bamboo-products#product-bamboo-split`,
     },
   },
@@ -1159,7 +1161,7 @@ export function normalizeCatalogProducts(
         ? raw.imagePath
         : hasExplicitEmptyImage
         ? ''
-        : '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp';
+        : '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png';
 
     const mainAlt =
       raw.images?.mainAlt !== undefined
@@ -2447,8 +2449,11 @@ export const GALLERY_PREVIEW_ITEMS: GalleryPreviewItem[] = [
     captionMm:
       '၂၀၁၃ ခုနှစ်မှစတင်၍ ရန်ကုန်မြို့ Central Tower ရုံးချုပ်မှ ပြည်တွင်းဖြန့်ဖြူးရေးနှင့် ပြည်ပပို့ကုန်လုပ်ငန်းများ ဆောင်ရွက်နေမှု။',
     visualType: 'bamboo-custom',
-    imagePath: '/images/products/bamboo-split-featured.webp',
-    altText: 'TB Star Company Limited bamboo export and distribution activities',
+    imagePath: '/assets/aistudio/Myanmar_bamboo_splits_specification_sheet_c0364dbb.png',
+    imageWidth: 1672,
+    imageHeight: 941,
+    altText:
+      'Bamboo Splits specification sheet showing a wire-bound bundle of natural Myanmar bamboo splits with Material: 100% Natural Myanmar Bamboo, Grade: A +++, Thickness: 3 mm, Length: 20 to 48 inches, and Origin: Myanmar',
   },
   {
     id: 'gal-industrial-machinery-01',

@@ -1084,8 +1084,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="bg-white border border-[#DDE5D9] rounded-2xl overflow-hidden shadow-2xs flex flex-col">
               <VisualAssetFrame
                 type="bamboo-split"
-                imagePath="/images/products/bamboo-split-wholesale.webp"
-                altText="Bamboo splits arranged for commercial supply"
+                imagePath="/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png"
+                altText="Stacked natural Myanmar bamboo split bundles wrapped in yellow mesh sleeves and secured with blue ties ready for domestic and export dispatch"
                 aspectClassName="aspect-[16/9]"
                 label={t(
                   'Bamboo Split · Wholesale & Commercial Supply (3 mm · 20"–48")',

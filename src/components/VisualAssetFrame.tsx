@@ -23,24 +23,25 @@ const PROMOTIONAL_PRINTING_BANNERS = new Set<string>([
 const BRANDED_BAMBOO_SHOWCASE_ASSETS = new Set<string>([
   '/assets/aistudio/tbstar-bamboo-splits-grade-a.webp',
   '/assets/aistudio/tbstar-bamboo-sticks-grade-a.webp',
-  '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp',
   '/assets/aistudio/tbstar-bamboo-products-splits-and-sticks.webp',
-  '/assets/aistudio/bamboo-splits-with-and-without-nodes-types.webp',
   '/assets/aistudio/bamboo-products-splits-and-sticks.webp',
-  '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp',
-  '/assets/aistudio/bamboo-splits-comparison-and-packaging.webp',
+  '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png',
+  '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png',
   '/assets/aistudio/natural-bamboo-sticks-packaging-showcase.webp',
   '/assets/aistudio/Jujube_seed_carbon_fragments_banner_6cc5961d.png',
   '/assets/aistudio/Expanded_coconut_shell_carbon_banner_cca3e10f.png',
 ]);
 
+const NATURAL_BAMBOO_PHOTO_ASSETS = new Set<string>([
+  '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png',
+]);
+
 const WIDESCREEN_BAMBOO_BANNERS = new Set<string>([
-  '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp',
   '/assets/aistudio/tbstar-bamboo-products-splits-and-sticks.webp',
-  '/assets/aistudio/bamboo-splits-with-and-without-nodes-types.webp',
   '/assets/aistudio/bamboo-products-splits-and-sticks.webp',
-  '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp',
-  '/assets/aistudio/bamboo-splits-comparison-and-packaging.webp',
+  '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png',
+  '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png',
+  '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png',
   '/assets/aistudio/natural-bamboo-sticks-packaging-showcase.webp',
   '/assets/aistudio/Jujube_seed_carbon_fragments_banner_6cc5961d.png',
   '/assets/aistudio/Expanded_coconut_shell_carbon_banner_cca3e10f.png',
@@ -56,16 +57,24 @@ const ALTERNATE_ASSET_FALLBACKS: Record<string, string> = {
     '/assets/aistudio/bamboo-products-splits-and-sticks.webp',
   '/assets/aistudio/bamboo-products-splits-and-sticks.webp':
     '/assets/aistudio/tbstar-bamboo-products-splits-and-sticks.webp',
-  '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp':
-    '/assets/aistudio/bamboo-splits-with-and-without-nodes-types.webp',
-  '/assets/aistudio/bamboo-splits-with-and-without-nodes-types.webp':
-    '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp',
 };
 
 const RESPONSIVE_PRODUCT_IMAGE_META: Record<
   string,
   { srcSet?: string; sizes?: string; width: number; height: number }
 > = {
+  '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png': {
+    width: 1672,
+    height: 941,
+  },
+  '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png': {
+    width: 1672,
+    height: 941,
+  },
+  '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png': {
+    width: 1672,
+    height: 941,
+  },
   '/assets/aistudio/Jujube_seed_carbon_fragments_banner_6cc5961d.png': {
     width: 1672,
     height: 941,
@@ -76,8 +85,13 @@ const RESPONSIVE_PRODUCT_IMAGE_META: Record<
   },
 };
 
+const LOCALIZED_ALT_MM_BY_ASSET: Record<string, string> = {
+  '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png':
+    'နေရောင်ခြည်ကျရောက်နေသော မြန်မာ့ဝါးတောအတွင်း မြေပြင်ပေါ်တွင် ဝိုင်ယာကြိုးဖြင့် စည်းနှောင်ထားပြီး ကွေးညွှတ်သော အဖြတ်အစွန်းများ ထင်ရှားစွာမြင်ရသည့် သဘာဝဝါးခြမ်းပြားအစည်း — အဆင့် A +++၊ အထူ 3 mm၊ အရှည် ၂၀"–၄၈"',
+};
+
 const DEFAULT_IMAGE_BY_TYPE: Record<Exclude<VisualAssetType, 'hero-bamboo'>, string> = {
-  'bamboo-split': '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp',
+  'bamboo-split': '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png',
   'bamboo-sticks': '/assets/aistudio/natural-bamboo-sticks-packaging-showcase.webp',
   'bamboo-custom': '/assets/aistudio/tbstar-bamboo-products-splits-and-sticks.webp',
   'activated-carbon': '/assets/aistudio/Jujube_seed_carbon_fragments_banner_6cc5961d.png',
@@ -88,7 +102,7 @@ const DEFAULT_IMAGE_BY_TYPE: Record<Exclude<VisualAssetType, 'hero-bamboo'>, str
 
 const DEFAULT_ALT_BY_TYPE: Record<Exclude<VisualAssetType, 'hero-bamboo'>, string> = {
   'bamboo-split':
-    'TB Star Company Limited 100% Natural Myanmar Bamboo Splits — Grade A +++, 3 mm thickness, 20 to 48 inches, With Nodes and Without Nodes',
+    'Wire-bound bundle of natural Myanmar bamboo splits resting on the ground in a sunlit bamboo grove, showing the curved cut ends — Grade A +++, 3 mm thickness, 20 to 48 inches',
   'bamboo-sticks':
     'TB Star Company Limited Natural Myanmar Bamboo Sticks — 1.25–2.5 mm thickness, 8, 9, 10 inches, 1 KG Per Bundle / 30 Bundles Per Bag packaging',
   'bamboo-custom':
@@ -113,24 +127,20 @@ export const PRODUCT_IMAGE_BASE64_PLACEHOLDERS: Record<string, string> = {
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0VFRjVFNCIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQzhBMTcyIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN0I1NTMyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+',
   '/assets/aistudio/tbstar-bamboo-sticks-grade-a.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0RDRUJEMiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjNEQ3RTJDIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOEI2MDM3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+',
-  '/assets/aistudio/tbstar-bamboo-splits-with-and-without-nodes.webp':
-    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFOEVFRTIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5Q0I2NzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
-  '/assets/aistudio/bamboo-splits-with-and-without-nodes-types.webp':
-    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFOEVFRTIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5Q0I2NzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
-  '/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp':
-    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFOEVFRTIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5Q0I2NzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
+  '/assets/aistudio/Bamboo_Splits__With_Nodes_vs_Without_Nodes-1_611f6124.png':
+    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjVGMkVBIi8+PHN0b3Agb2Zmc2V0PSI4OCUiIHN0b3AtY29sb3I9IiNGMkVDRDAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMxNDM5MjAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
+  '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png':
+    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNDg2MTI4Ii8+PHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiNBNTg0NUMiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4RTZCNDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
+  '/assets/aistudio/Bamboo_Split_Bundles_Ready_for_Dispatch-3_35525e68.png':
+    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOUY4NjZFIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNEN0I1NTQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4OTZFMzUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
   '/assets/aistudio/tbstar-bamboo-products-splits-and-sticks.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFOEVFRTIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5Q0I2NzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
   '/assets/aistudio/bamboo-products-splits-and-sticks.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFOEVFRTIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5Q0I2NzgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
-  '/images/products/bamboo-split-wholesale.webp':
-    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzJBNDQzMiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjOEI5Rjc2Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRDhDRkI4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+',
   '/images/products/bamboo-split-featured.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0VBRjNFNiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQzdEOEI1Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjQjhBQTg2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+',
   '/images/products/bamboo-split-texture.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0UyRDhDMiIvPjxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSIjQzhCOUEwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN0M5NDY0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEyIiBmaWxsPSJ1cmwoI2cpIi8+PC9zdmc+',
-  '/assets/aistudio/bamboo-splits-comparison-and-packaging.webp':
-    'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNFNUVDRUQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNDREUwQkUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
   '/assets/aistudio/natural-bamboo-sticks-packaging-showcase.webp':
     'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiA5Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjRGN0YwIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNENUUzQzQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM4QTlCNjgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iOSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==',
 
@@ -368,7 +378,7 @@ export const VisualAssetFrame: React.FC<VisualAssetFrameProps> = ({
   loading = 'lazy',
   fetchPriority,
 }) => {
-  const { t } = useLanguage();
+  const { isMm, t } = useLanguage();
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   useEffect(() => {
@@ -389,12 +399,18 @@ export const VisualAssetFrame: React.FC<VisualAssetFrameProps> = ({
         className={`relative w-full ${aspectClassName} overflow-hidden rounded-lg bg-[#112E1F] border border-white/15 p-2 grid grid-cols-2 grid-rows-2 gap-2 select-none`}
       >
         {/* Top-Left: Bamboo Split */}
-        <div className="relative overflow-hidden rounded-md border border-white/15 group bg-white">
+        <div className="relative overflow-hidden rounded-md border border-white/15 group bg-[#112E1F]">
           <ProgressiveProductImage
-            src="/assets/aistudio/myanmar-bamboo-splits-specification-showcase.webp"
-            alt="TB Star Company Limited 100% Natural Myanmar Bamboo Splits — Grade A +++, 3 mm thickness, 20 to 48 inches, With Nodes and Without Nodes"
-            width={400}
-            height={300}
+            src="/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png"
+            alt={
+              isMm
+                ? LOCALIZED_ALT_MM_BY_ASSET[
+                    '/assets/aistudio/Myanmar_Bamboo_Bundle_in_Forest_Light_df94710c.png'
+                  ]
+                : 'Wire-bound bundle of natural Myanmar bamboo splits resting on the ground in a sunlit bamboo grove, showing the curved cut ends — Grade A +++, 3 mm thickness, 20 to 48 inches'
+            }
+            width={1672}
+            height={941}
             loading="eager"
             fetchPriority="high"
             preserveNaturalLuminance={true}
@@ -471,12 +487,13 @@ export const VisualAssetFrame: React.FC<VisualAssetFrameProps> = ({
   const isSvgPlaceholder = resolvedImage.endsWith('.svg');
   const isPromotionalPrintingBanner = PROMOTIONAL_PRINTING_BANNERS.has(resolvedImage);
   const isBrandedBambooShowcase = BRANDED_BAMBOO_SHOWCASE_ASSETS.has(resolvedImage);
+  const isNaturalBambooPhoto = NATURAL_BAMBOO_PHOTO_ASSETS.has(resolvedImage);
   const isWidescreenBambooBanner = WIDESCREEN_BAMBOO_BANNERS.has(resolvedImage);
   const isFourByThreeBambooBanner = FOUR_BY_THREE_BAMBOO_BANNERS.has(resolvedImage);
   const isBrandedVisualAsset = isPromotionalPrintingBanner || isBrandedBambooShowcase;
 
   const resolvedObjectFit =
-    objectFit || (isBrandedVisualAsset ? 'contain' : 'cover');
+    objectFit || (isBrandedVisualAsset || isNaturalBambooPhoto ? 'contain' : 'cover');
   const resolvedAspectClass =
     isPromotionalPrintingBanner &&
     (aspectClassName === 'aspect-[4/3]' ||
@@ -493,13 +510,16 @@ export const VisualAssetFrame: React.FC<VisualAssetFrameProps> = ({
   const shouldHideOverlayBar =
     hideOverlayBar !== undefined ? hideOverlayBar : isBrandedVisualAsset;
   const isLightboxEnabled =
-    enableLightbox !== undefined ? enableLightbox : isBrandedVisualAsset;
+    enableLightbox !== undefined
+      ? enableLightbox
+      : isBrandedVisualAsset || isNaturalBambooPhoto;
 
   const defaultAlt =
     DEFAULT_ALT_BY_TYPE[type as Exclude<VisualAssetType, 'hero-bamboo'>] ||
     'Natural Myanmar bamboo splits with nodes';
 
-  const resolvedAlt = altText || defaultAlt;
+  const resolvedAlt =
+    (isMm && LOCALIZED_ALT_MM_BY_ASSET[resolvedImage]) || altText || defaultAlt;
 
   const defaultLabel = isSvgPlaceholder
     ? t(
@@ -565,7 +585,7 @@ export const VisualAssetFrame: React.FC<VisualAssetFrameProps> = ({
         height={1024}
         loading={loading}
         fetchPriority={fetchPriority}
-        preserveNaturalLuminance={isBrandedVisualAsset}
+        preserveNaturalLuminance={isBrandedVisualAsset || isNaturalBambooPhoto}
         imgClassName={imageFitClass}
         onClick={isLightboxEnabled ? () => setIsLightboxOpen(true) : undefined}
       />
