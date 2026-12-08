@@ -261,7 +261,7 @@ export const BambooProductsPage: React.FC<BambooProductsPageProps> = ({
               variant="primary-light"
               onClick={() => onInquireWithCategory('Bamboo Split', true)}
             >
-              {t('Inquire About Bamboo Split', 'ဝါးခြမ်းပြား မေးမြန်းရန်')}
+              {t('Request a Bamboo Split Quote', 'ဝါးခြမ်းပြား ဈေးနှုန်းတောင်းရန်')}
               <ArrowRight className="w-4 h-4" />
             </Button>
             <Button
@@ -738,8 +738,8 @@ export const BambooProductsPage: React.FC<BambooProductsPageProps> = ({
                     subtitleMm={`ထုတ်ကုန် ${product.index} · တရားဝင် စံချိန်စံညွှန်းများ`}
                     specifications={product.specifications}
                     onInquire={() => onInquireWithCategory(product.inquiryType, true)}
-                    inquireLabel={`Inquire: ${product.name}`}
-                    inquireLabelMm={`${product.nameMm} မေးမြန်းရန်`}
+                    inquireLabel={product.inquiryType === 'Bamboo Split' ? 'Request a Bamboo Split Quote' : `Inquire: ${product.name}`}
+                    inquireLabelMm={product.inquiryType === 'Bamboo Split' ? 'ဝါးခြမ်းပြား ဈေးနှုန်းတောင်းရန်' : `${product.nameMm} မေးမြန်းရန်`}
                   />
 
                   {/* Product Details: Material Texture & Wholesale Supply Visuals */}

@@ -51,6 +51,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   const [companyName, setCompanyName] = useState('');
   const [phone, setPhone] = useState('');
   const [inquiryType, setInquiryType] = useState<InquiryTypeOption>(selectedInquiryType);
+  const [length, setLength] = useState('');
+  const [nodes, setNodes] = useState('');
+  const [bundles, setBundles] = useState('');
+  const [destination, setDestination] = useState('');
   const [message, setMessage] = useState('');
   // Honeypot anti-spam field (must remain empty for legitimate users)
   const [websiteHoneypot, setWebsiteHoneypot] = useState('');
@@ -82,6 +86,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
   };
 
+  const bambooQuote = inquiryType === 'Bamboo Split';
+  const specifications = bambooQuote ? [
+    length && `Length: ${length} inches`,
+    nodes && `Nodes: ${nodes}`,
+    bundles && `Quantity: ${bundles} bundles`,
+    destination.trim() && `Destination: ${destination.trim()}`,
+  ].filter(Boolean) : [];
+  const inquiryMessage = [...specifications, message.trim()].filter(Boolean).join('\n');
+
   const buildLocalSummaryAndState = (refId: string, delivered: boolean, channel: string, notice?: string) => {
     const label = isMm
       ? INQUIRY_TYPE_LABELS[inquiryType].mm
@@ -94,7 +107,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       `Company Name: ${companyName.trim() || 'Not specified'}`,
       `Phone Number: ${phone.trim()}`,
       `Message / Specifications:`,
-      message.trim(),
+      inquiryMessage,
     ].join('\n');
 
     setDeliveryState({
@@ -106,7 +119,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     setSubmittedSummary(summaryText);
   };
 
-  const validateAndSubmit = async (e: React.FormEvent) => {
+  const validateAndSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
@@ -130,7 +143,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       );
       return;
     }
-    if (message.trim().length < 10) {
+    if (bambooQuote && !e.currentTarget.reportValidity()) return;
+    if (inquiryMessage.length > 3000) {
+      setErrorMessage(t('Please shorten the enquiry to 3000 characters.', 'စာလုံးရေ ၃၀၀၀ အတွင်း ရေးပေးပါ။'));
+      return;
+    }
+    if (inquiryMessage.length < 10) {
       setErrorMessage(
         t(
           'Please enter a Message describing your product or printing inquiry (at least 10 characters).',
@@ -155,7 +173,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           companyName: companyName.trim(),
           phone: phone.trim(),
           inquiryType,
-          message: message.trim(),
+          message: inquiryMessage,
           website: websiteHoneypot,
           formRenderedAt: formRenderedAtRef.current,
         }),
@@ -523,22 +541,44 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         </div>
       </div>
 
+      {bambooQuote && (
+        <fieldset className="mb-5 grid gap-3 sm:grid-cols-2 [&_input]:w-full [&_select]:w-full [&_input]:border [&_select]:border [&_input]:p-2 [&_select]:p-2">
+          <legend className="mb-2 font-semibold">{t('Bamboo split quote details', 'ဝါးခြမ်းပြား ဈေးနှုန်းတောင်းရန်')}</legend>
+          <label>{t('Length (20–48 inches)', 'အရှည် (၂၀–၄၈ လက်မ)')}
+            <input type="number" min="20" max="48" step="any" value={length} onChange={e => setLength(e.target.value)} />
+          </label>
+          <label>{t('Node preference', 'အဆစ် ရွေးချယ်ရန်')}
+            <select value={nodes} onChange={e => setNodes(e.target.value)}>
+              <option value="">{t('Undecided', 'မရွေးရသေးပါ')}</option>
+              <option value="With nodes">{t('With nodes', 'အဆစ်ပါ')}</option>
+              <option value="Without nodes">{t('Without nodes', 'အဆစ်မပါ')}</option>
+            </select>
+          </label>
+          <label>{t('Number of bundles', 'အစည်းအရေအတွက်')}
+            <input type="number" min="1" step="1" value={bundles} onChange={e => setBundles(e.target.value)} />
+          </label>
+          <label>{t('Destination city or port', 'ပို့ရမည့် မြို့ သို့မဟုတ် ဆိပ်ကမ်း')}
+            <input value={destination} maxLength={150} onChange={e => setDestination(e.target.value)} />
+          </label>
+        </fieldset>
+      )}
+
       <div className="mb-5">
         <label
           htmlFor={`message-${prefix}`}
           className="block text-xs font-semibold text-[#173D2A] mb-1.5"
         >
-          {t('Message', 'မေးမြန်းလိုသည့် အကြောင်းအရာ အသေးစိတ်')} <span className="text-red-600">*</span>
+          {t('Message', 'မေးမြန်းလိုသည့် အကြောင်းအရာ အသေးစိတ်')} {specifications.length === 0 && <span className="text-red-600">*</span>}
         </label>
         <textarea
           id={`message-${prefix}`}
           name="message"
           rows={4}
-          required
+          required={specifications.length === 0}
           maxLength={3000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder={t(
+          placeholder={bambooQuote ? t('Additional requirements or questions', 'အခြားလိုအပ်ချက် သို့မဟုတ် မေးလိုသည်များ') : t(
             'Specify product requirements (e.g., Bamboo Split 3 mm 20–48 inches with or without nodes, Bamboo Sticks 8"/9"/10" packed 1 KG Per Bundle / 30 Bundles Per Bag, Activated Carbon inquiry, Books / Voucher Books Printing, or Ball Pen Klick 30 pcs/box / Plano 50 pcs/box)...',
             'လိုအပ်သော ကုန်ပစ္စည်းအချက်အလက် (ဥပမာ - ဝါးခြမ်းပြား 3 mm ၂၀–၄၈ လက်မ၊ ဝါးတံ တစ်စည်းလျှင် ၁ ကီလိုဂရမ် / တစ်အိတ်လျှင် ၃၀ စည်း၊ Activated Carbon၊ စာအုပ်/ဘောင်ချာစာအုပ် ပုံနှိပ်ခြင်း သို့မဟုတ် Ball Pen Klick / Plano) ကို ရေးသားပေးပါ...'
           )}
