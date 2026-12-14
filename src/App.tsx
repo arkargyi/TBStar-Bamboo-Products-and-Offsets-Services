@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   buildStructuredData,
   COMPANY_INFO,
@@ -407,6 +408,7 @@ export default function App({ initialPathname, initialSearch }: AppProps) {
           onClose={() => setModalOpen(false)}
         />
       </div>
+      <Analytics />
     </LanguageProvider>
   );
 }
